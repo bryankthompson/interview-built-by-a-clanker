@@ -16,7 +16,7 @@ describe("known issues (parked lows)", () => {
     expect(res.statusCode).toBe(200);
   });
 
-  it.fails("F36: a non-numeric minPrice is a 400, not a silent empty list", async () => {
+  it("F36: a non-numeric minPrice is a 400, not a silent empty list", async () => {
     const app = await setup();
     const res = await app.inject({ method: "GET", url: "/personas?minPrice=abc" });
     expect(res.statusCode).toBe(400);

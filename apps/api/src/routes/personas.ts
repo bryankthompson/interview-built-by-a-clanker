@@ -2,14 +2,20 @@ import type { FastifyInstance } from "fastify";
 import { db } from "../db.js";
 
 export async function personaRoutes(app: FastifyInstance) {
-  app.get("/personas", async (request) => {
+  app.get("/personas", async (request, reply) => {
     const query = request.query as Record<string, string | undefined>;
+    const price = (v?: string) => (v === undefined || v === "" ? undefined : Number(v));
+    const minPrice = price(query.minPrice);
+    const maxPrice = price(query.maxPrice);
+    if (Number.isNaN(minPrice) || Number.isNaN(maxPrice)) {
+      return reply.status(400).send({ error: "minPrice and maxPrice must be numbers" });
+    }
     const filters = {
       q: query.q,
       specialty: query.specialty,
       tier: query.tier,
-      minPrice: query.minPrice ? Number(query.minPrice) : undefined,
-      maxPrice: query.maxPrice ? Number(query.maxPrice) : undefined,
+      minPrice,
+      maxPrice,
       sort: query.sort,
     };
 
