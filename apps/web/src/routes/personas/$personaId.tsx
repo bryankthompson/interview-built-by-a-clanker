@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { api } from "~/lib/api";
+import { api, ApiError } from "~/lib/api";
 import { useAuth } from "~/lib/auth";
 import { queryClient } from "~/lib/queryClient";
 import { StarRating } from "~/components/StarRating";
@@ -14,7 +14,7 @@ function PersonaDetailPage() {
   const { personaId } = Route.useParams();
   const { user } = useAuth();
 
-  const { data: persona, isLoading } = useQuery({
+  const { data: persona, isLoading, error } = useQuery({
     queryKey: ["persona", personaId],
     queryFn: () => api.get<Persona>(`/personas/${personaId}`),
   });
@@ -57,10 +57,12 @@ function PersonaDetailPage() {
   }
 
   if (!persona) {
+    // Only a 404 means the persona does not exist; anything else is a failed load.
+    const notFound = !error || (error instanceof ApiError && error.status === 404);
     return (
       <div className="text-center py-16">
         <h2 className="text-2xl font-bold text-gray-900 mb-2">
-          Persona not found
+          {notFound ? "Persona not found" : "Couldn't load this persona. Please try again."}
         </h2>
         <Link to="/" className="text-indigo-600 hover:text-indigo-700">
           Back to browse
