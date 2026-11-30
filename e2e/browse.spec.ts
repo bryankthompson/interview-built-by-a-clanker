@@ -21,7 +21,10 @@ test.describe("browse: search, specialty, sort", () => {
   test("specialty filter keeps only that specialty", async ({ page }) => {
     await page.getByRole("button", { name: "Design", exact: true }).click();
     await expect(page).toHaveURL(/specialty=Design/);
-    await filteredCardTexts(page, 15);
+    // The seed has exactly two Design personas: Pixel Perfect Priya and A11y Alex.
+    await expect(cards(page)).toHaveCount(2);
+    const hrefs = await cards(page).evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    expect(hrefs.sort()).toEqual(["/personas/p-004", "/personas/p-009"]);
   });
 
   for (const [value, dir] of [["price-asc", 1], ["price-desc", -1]] as const) {
