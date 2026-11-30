@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { cards, cartBadge, favButton, uniqueTag } from "./helpers";
+import { cards, cartBadge, favButton, uniqueTag, filteredCardTexts } from "./helpers";
 
 test("main flow: sign up, browse, filter, cart, favorites, checkout, logout, login", async ({ page }) => {
   const tag = uniqueTag();
@@ -20,8 +20,7 @@ test("main flow: sign up, browse, filter, cart, favorites, checkout, logout, log
 
   // Filter by tier
   await page.getByRole("button", { name: "Enterprise", exact: true }).click();
-  await expect(cards(page)).not.toHaveCount(15);
-  for (const text of await cards(page).allInnerTexts()) expect(text).toContain("Enterprise");
+  for (const text of await filteredCardTexts(page, 15)) expect(text).toContain("Enterprise");
 
   // Detail: add to cart twice, badge follows
   await page.goto("/personas/p-001");

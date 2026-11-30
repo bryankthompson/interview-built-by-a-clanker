@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import { cards } from "./helpers";
+import { cards, filteredCardTexts } from "./helpers";
 
 async function cardPrices(page: Page) {
   const texts = await cards(page).allInnerTexts();
@@ -15,14 +15,13 @@ test.describe("browse: search, specialty, sort", () => {
   test("search narrows the list and writes q to the URL", async ({ page }) => {
     await page.getByPlaceholder(/Search personas/).fill("security");
     await expect(page).toHaveURL(/q=security/);
-    await expect(cards(page)).not.toHaveCount(15);
-    expect(await cards(page).count()).toBeGreaterThan(0);
+    await filteredCardTexts(page, 15);
   });
 
   test("specialty filter keeps only that specialty", async ({ page }) => {
     await page.getByRole("button", { name: "Design", exact: true }).click();
     await expect(page).toHaveURL(/specialty=Design/);
-    await expect(cards(page)).not.toHaveCount(15);
+    await filteredCardTexts(page, 15);
   });
 
   for (const [value, dir] of [["price-asc", 1], ["price-desc", -1]] as const) {
@@ -31,6 +30,7 @@ test.describe("browse: search, specialty, sort", () => {
       await expect(page).toHaveURL(new RegExp(`sort=${value}`));
       await expect(async () => {
         const prices = await cardPrices(page);
+        expect(prices).toHaveLength(15);
         const sorted = [...prices].sort((a, b) => dir * (a - b));
         expect(prices).toEqual(sorted);
       }).toPass({ timeout: 5000 });
