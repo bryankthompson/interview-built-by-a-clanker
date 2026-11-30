@@ -11,7 +11,7 @@ export const Route = createFileRoute("/checkout")({
 });
 
 function CheckoutPage() {
-  const { user } = useAuth();
+  const { user, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -31,7 +31,7 @@ function CheckoutPage() {
     },
   });
 
-  if (!user) {
+  if (!user && !authLoading) {
     return (
       <div className="text-center py-16">
         <h2 className="text-2xl font-bold text-gray-900 mb-2">
@@ -74,7 +74,7 @@ function CheckoutPage() {
     );
   }
 
-  if (isLoading) {
+  if (authLoading || isLoading) {
     return <div className="animate-pulse h-96 bg-gray-100 rounded-xl" />;
   }
 

@@ -11,7 +11,7 @@ export const Route = createFileRoute("/cart")({
 });
 
 function CartPage() {
-  const { user } = useAuth();
+  const { user, isLoading: authLoading } = useAuth();
   const navigate = useNavigate();
 
   const { data: cart, isLoading } = useQuery({
@@ -35,7 +35,7 @@ function CartPage() {
     },
   });
 
-  if (!user) {
+  if (!user && !authLoading) {
     return (
       <div className="text-center py-16">
         <h2 className="text-2xl font-bold text-gray-900 mb-2">
@@ -51,7 +51,7 @@ function CartPage() {
     );
   }
 
-  if (isLoading) {
+  if (authLoading || isLoading) {
     return (
       <div className="animate-pulse space-y-4">
         {Array.from({ length: 3 }).map((_, i) => (
