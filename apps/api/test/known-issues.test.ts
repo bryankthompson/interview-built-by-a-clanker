@@ -32,7 +32,7 @@ describe("known issues (parked lows)", () => {
     expect(typeof res.json().error).toBe("string");
   });
 
-  it.fails("F45: an absurd cart quantity is rejected", async () => {
+  it("F45: an absurd cart quantity is rejected", async () => {
     const app = await setup();
     const u = await registerUser(app);
     const res = await app.inject({
