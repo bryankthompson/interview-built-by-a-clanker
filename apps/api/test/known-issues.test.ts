@@ -6,7 +6,7 @@ import { describe, it, expect } from "vitest";
 import { setup, registerUser } from "./helpers.js";
 
 describe("known issues (parked lows)", () => {
-  it.fails("F35: login ignores email case", async () => {
+  it("F35: login ignores email case", async () => {
     const app = await setup();
     const u = await registerUser(app);
     const res = await app.inject({

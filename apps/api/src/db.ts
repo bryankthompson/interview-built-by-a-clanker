@@ -395,7 +395,7 @@ export const db = {
       return users.get(id);
     },
     getByEmail(email: string): StoredUser | undefined {
-      return Array.from(users.values()).find((u) => u.email === email);
+      return Array.from(users.values()).find((u) => u.email.toLowerCase() === email.toLowerCase());
     },
     create(user: StoredUser): StoredUser {
       users.set(user.id, user);
