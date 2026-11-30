@@ -1,8 +1,8 @@
 import { test, expect } from "@playwright/test";
-import { cards, cartBadge, favButton } from "./helpers";
+import { cards, cartBadge, favButton, uniqueTag } from "./helpers";
 
 test("main flow: sign up, browse, filter, cart, favorites, checkout, logout, login", async ({ page }) => {
-  const tag = `${Date.now()}`;
+  const tag = uniqueTag();
   const user = { username: `walk${tag}`, email: `walk${tag}@test.dev`, password: "secret123" };
 
   // Sign up

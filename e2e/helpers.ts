@@ -1,9 +1,11 @@
+import { randomUUID } from "node:crypto";
 import { expect, type Page } from "@playwright/test";
 
-let n = 0;
+// Unique across parallel workers (each worker loads this module fresh).
+export const uniqueTag = () => randomUUID().replace(/-/g, "").slice(0, 12);
 
 export async function signUp(page: Page) {
-  const tag = `${Date.now()}${++n}`;
+  const tag = uniqueTag();
   await page.goto("/register");
   await page.fill("#username", `e2e${tag}`);
   await page.fill("#email", `e2e${tag}@test.dev`);
