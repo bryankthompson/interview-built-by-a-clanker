@@ -1,6 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import { addToCartSchema, updateCartItemSchema, type Cart, type CartItem } from "@acme/shared";
 import { db } from "../db.js";
+import { validationMessage } from "../validation.js";
 import { authenticate } from "../middleware/auth.js";
 
 function enrichCartItems(userId: string): Cart {
@@ -37,7 +38,7 @@ export async function cartRoutes(app: FastifyInstance) {
     const { id: userId } = request.user as { id: string };
     const parsed = addToCartSchema.safeParse(request.body);
     if (!parsed.success) {
-      return reply.status(400).send({ error: parsed.error.flatten() });
+      return reply.status(400).send({ error: validationMessage(parsed.error) });
     }
 
     const { personaId, quantity } = parsed.data;
@@ -57,7 +58,7 @@ export async function cartRoutes(app: FastifyInstance) {
       const { id: userId } = request.user as { id: string };
       const parsed = updateCartItemSchema.safeParse(request.body);
       if (!parsed.success) {
-        return reply.status(400).send({ error: parsed.error.flatten() });
+        return reply.status(400).send({ error: validationMessage(parsed.error) });
       }
 
       const item = db.cart.getById(request.params.itemId);

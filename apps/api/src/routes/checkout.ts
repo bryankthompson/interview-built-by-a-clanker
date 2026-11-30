@@ -2,6 +2,7 @@ import type { FastifyInstance } from "fastify";
 import { checkoutSchema, type Order, type CartItem } from "@acme/shared";
 import { db, cartItems as cartItemsStore, personas as personasStore } from "../db.js";
 import { authenticate } from "../middleware/auth.js";
+import { validationMessage } from "../validation.js";
 
 export async function checkoutRoutes(app: FastifyInstance) {
   app.addHook("preHandler", authenticate);
@@ -10,7 +11,7 @@ export async function checkoutRoutes(app: FastifyInstance) {
     const { id: userId } = request.user as { id: string };
     const parsed = checkoutSchema.safeParse(request.body);
     if (!parsed.success) {
-      return reply.status(400).send({ error: parsed.error.flatten() });
+      return reply.status(400).send({ error: validationMessage(parsed.error) });
     }
 
     const cartEntries = Array.from(cartItemsStore.values()).filter(

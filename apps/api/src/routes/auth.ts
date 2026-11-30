@@ -1,6 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import { registerSchema, loginSchema, type AuthResponse } from "@acme/shared";
 import { db } from "../db.js";
+import { validationMessage } from "../validation.js";
 import { authenticate } from "../middleware/auth.js";
 
 let userCounter = 0;
@@ -19,7 +20,7 @@ export async function authRoutes(app: FastifyInstance) {
   app.post("/auth/register", async (request, reply) => {
     const parsed = registerSchema.safeParse(request.body);
     if (!parsed.success) {
-      return reply.status(400).send({ error: parsed.error.flatten() });
+      return reply.status(400).send({ error: validationMessage(parsed.error) });
     }
 
     const { username, email, password } = parsed.data;
@@ -48,7 +49,7 @@ export async function authRoutes(app: FastifyInstance) {
   app.post("/auth/login", async (request, reply) => {
     const parsed = loginSchema.safeParse(request.body);
     if (!parsed.success) {
-      return reply.status(400).send({ error: parsed.error.flatten() });
+      return reply.status(400).send({ error: validationMessage(parsed.error) });
     }
 
     const { email, password } = parsed.data;

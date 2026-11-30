@@ -22,7 +22,7 @@ describe("known issues (parked lows)", () => {
     expect(res.statusCode).toBe(400);
   });
 
-  it.fails("F38: validation errors send a string message the client can show", async () => {
+  it("F38: validation errors send a string message the client can show", async () => {
     const app = await setup();
     const res = await app.inject({
       method: "POST", url: "/auth/register",
