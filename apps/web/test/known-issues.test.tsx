@@ -5,7 +5,7 @@ import { render } from "@testing-library/react";
 import { StarRating } from "../src/components/StarRating";
 
 describe("known issues (parked lows)", () => {
-  it.fails("F20: partial-star gradient ids are unique across ratings on one page", () => {
+  it("F20: partial-star gradient ids are unique across ratings on one page", () => {
     const { container } = render(
       <div>
         <StarRating rating={4.5} />
