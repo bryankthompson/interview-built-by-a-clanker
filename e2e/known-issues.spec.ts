@@ -4,7 +4,6 @@ import { test, expect } from "@playwright/test";
 import { signUp, uniqueTag } from "./helpers";
 
 test("F19: the cart minus button is disabled at quantity 1", async ({ page }) => {
-  test.fail();
   await signUp(page);
   await page.goto("/personas/p-001");
   await page.getByRole("button", { name: "Add to Cart" }).click();
@@ -13,7 +12,6 @@ test("F19: the cart minus button is disabled at quantity 1", async ({ page }) =>
 });
 
 test("F38/F42: a browser-valid but server-rejected email shows a readable error", async ({ page }) => {
-  test.fail();
   await page.goto("/register");
   await page.fill("#username", `u${uniqueTag()}`);
   await page.fill("#email", "a@b");
