@@ -42,7 +42,7 @@ describe("known issues (parked lows)", () => {
     expect(res.statusCode).toBe(400);
   });
 
-  it.fails("F49: POST /favorites with no body is a 400, not a 500", async () => {
+  it("F49: POST /favorites with no body is a 400, not a 500", async () => {
     const app = await setup();
     const u = await registerUser(app);
     const res = await app.inject({ method: "POST", url: "/favorites", headers: u.auth });
