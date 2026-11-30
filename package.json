@@ -8,7 +8,7 @@
     "typecheck": "turbo typecheck",
     "clean": "turbo clean",
     "test": "turbo test",
-    "test:e2e": "playwright test"
+    "test:e2e": "turbo build --filter=@acme/shared && playwright test"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
