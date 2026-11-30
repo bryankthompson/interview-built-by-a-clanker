@@ -23,7 +23,6 @@ test("F38/F42: a browser-valid but server-rejected email shows a readable error"
 });
 
 test("F16: a signed-out persona page does not request /favorites", async ({ page }) => {
-  test.fail();
   const favoriteCalls: string[] = [];
   page.on("request", (r) => {
     if (r.url().includes(":3001/favorites") && r.method() === "GET") favoriteCalls.push(r.url());

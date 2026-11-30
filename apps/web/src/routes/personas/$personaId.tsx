@@ -23,6 +23,7 @@ function PersonaDetailPage() {
     queryKey: ["favorites"],
     queryFn: () => api.get<{ favorites: Persona[] }>("/favorites"),
     select: (res) => res.favorites.map((p) => p.id),
+    enabled: !!user,
   });
 
   const isFavorited = favorites.includes(personaId);
