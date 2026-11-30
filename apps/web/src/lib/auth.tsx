@@ -33,18 +33,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
 
+    // Ignore a reply that lands after this token was dropped (logout, new login).
+    let stale = false;
     api
       .get<User>("/auth/me")
       .then((u) => {
-        setUser(u);
+        if (!stale) setUser(u);
       })
       .catch((err) => {
-        if (err instanceof ApiError && err.status === 401) {
+        if (!stale && err instanceof ApiError && err.status === 401) {
           localStorage.removeItem("auth_token");
           setToken(null);
         }
       })
-      .finally(() => setIsLoading(false));
+      .finally(() => {
+        if (!stale) setIsLoading(false);
+      });
+    return () => {
+      stale = true;
+    };
   }, [token]);
 
   const login = useCallback((response: AuthResponse) => {

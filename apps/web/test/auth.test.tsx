@@ -26,3 +26,22 @@ describe("logout (F17)", () => {
     expect(localStorage.getItem("auth_token")).toBeNull();
   });
 });
+
+describe("logout during session restore (F58)", () => {
+  it("a /auth/me reply that lands after logout does not sign the user back in", async () => {
+    const user = { id: "user-1", username: "ann", email: "ann@test.dev" };
+    let reply!: (r: Response) => void;
+    vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>((resolve) => (reply = resolve))));
+    localStorage.setItem("auth_token", "tok-123");
+    let auth!: ReturnType<typeof useAuth>;
+    function Probe() {
+      auth = useAuth();
+      return null;
+    }
+    render(<AuthProvider><Probe /></AuthProvider>);
+
+    await act(async () => auth.logout());
+    await act(async () => reply(new Response(JSON.stringify(user), { status: 200 })));
+    expect(auth.user).toBeNull();
+  });
+});
