@@ -68,6 +68,8 @@ test("main flow: sign up, browse, filter, cart, favorites, checkout, logout, log
   await page.goto("/login");
   await page.fill("#email", user.email);
   await page.fill("#password", user.password);
+  const loginReply = page.waitForResponse((r) => r.url().endsWith("/auth/login"));
   await page.click('button[type="submit"]');
+  expect((await (await loginReply).json()).user.username).toBe(user.username);
   await expect(page.locator("nav")).toContainText(user.username);
 });
