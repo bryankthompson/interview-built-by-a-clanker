@@ -49,7 +49,7 @@ describe("known issues (parked lows)", () => {
     expect(res.statusCode).toBe(400);
   });
 
-  it.fails("F50: a valid token for a user that does not exist is rejected", async () => {
+  it("F50: a valid token for a user that does not exist is rejected", async () => {
     const app = await setup();
     const token = app.jwt.sign({ id: "user-does-not-exist", email: "ghost@test.dev" });
     const res = await app.inject({
