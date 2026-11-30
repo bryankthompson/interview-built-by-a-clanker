@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { api } from "~/lib/api";
 import { useAuth } from "~/lib/auth";
+import { WriteError } from "~/components/WriteError";
 import { queryClient } from "~/lib/queryClient";
 import { CartItem } from "~/components/CartItem";
 import type { Cart } from "@acme/shared";
@@ -83,6 +84,7 @@ function CartPage() {
   return (
     <div>
       <h1 className="text-3xl font-bold text-gray-900 mb-8">Your Cart</h1>
+      <WriteError error={updateQuantity.error ?? removeItem.error} />
 
       <div className="flex flex-col lg:flex-row gap-8">
         <div className="flex-1 space-y-4">

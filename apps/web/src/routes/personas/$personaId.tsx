@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { api, ApiError } from "~/lib/api";
 import { useAuth } from "~/lib/auth";
+import { WriteError } from "~/components/WriteError";
 import { queryClient } from "~/lib/queryClient";
 import { StarRating } from "~/components/StarRating";
 import type { Persona, Cart } from "@acme/shared";
@@ -163,6 +164,7 @@ function PersonaDetailPage() {
               </div>
             </div>
 
+            <WriteError error={addToCart.error ?? toggleFavorite.error} />
             {user && (
               <div className="flex items-center gap-3">
                 <button

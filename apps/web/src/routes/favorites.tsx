@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { api } from "~/lib/api";
 import { useAuth } from "~/lib/auth";
+import { WriteError } from "~/components/WriteError";
 import { queryClient } from "~/lib/queryClient";
 import { PersonaCard } from "~/components/PersonaCard";
 import type { Persona } from "@acme/shared";
@@ -61,6 +62,7 @@ function FavoritesPage() {
   return (
     <div>
       <h1 className="text-3xl font-bold text-gray-900 mb-8">Your Favorites</h1>
+      <WriteError error={removeFavorite.error} />
 
       {favorites.length === 0 ? (
         <div className="text-center py-16">
